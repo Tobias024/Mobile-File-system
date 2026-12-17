@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Terminal look: Breeze-dark palette, JetBrains Mono, translucent window over the wallpaper. -->
+<resources>
+
+    <style name="TextAppearance.MaterialFiles.Terminal.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/jetbrains_mono_regular</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_regular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/jetbrains_mono_regular</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_regular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/jetbrains_mono_regular</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_regular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.MaterialFiles.Terminal.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:fontFamily">@font/jetbrains_mono_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="ShapeAppearance.MaterialFiles.Terminal.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">4dp</item>
+    </style>
+    <style name="ShapeAppearance.MaterialFiles.Terminal.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">6dp</item>
+    </style>
+    <style name="ShapeAppearance.MaterialFiles.Terminal.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">10dp</item>
+    </style>
+
+    <style name="Widget.MaterialFiles.Gallery.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textAppearance">?textAppearanceLabelMedium</item>
+        <item name="chipMinHeight">30dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipStrokeColor">@color/terminal_outline_variant</item>
+        <item name="chipBackgroundColor">@color/gallery_chip_background</item>
+        <item name="android:textColor">@color/gallery_chip_text</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MaterialFiles.Terminal.Small</item>
+    </style>
+
+    <!-- Applied on top of every app theme (see CustomThemeHelper). -->
+    <style name="ThemeOverlay.MaterialFiles.Terminal" parent="">
+        <item name="isLightTheme">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">@font/jetbrains_mono</item>
+        <item name="fontFamily">@font/jetbrains_mono</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.MaterialFiles.Terminal.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.MaterialFiles.Terminal.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.MaterialFiles.Terminal.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.MaterialFiles.Terminal.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.MaterialFiles.Terminal.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.MaterialFiles.Terminal.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.MaterialFiles.Terminal.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.MaterialFiles.Terminal.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.MaterialFiles.Terminal.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.MaterialFiles.Terminal.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.MaterialFiles.Terminal.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.MaterialFiles.Terminal.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.MaterialFiles.Terminal.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.MaterialFiles.Terminal.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.MaterialFiles.Terminal.LabelSmall</item>
+        <item name="textAppearanceHeadline1">@style/TextAppearance.MaterialFiles.Terminal.HeadlineLarge</item>
+        <item name="textAppearanceHeadline2">@style/TextAppearance.MaterialFiles.Terminal.HeadlineLarge</item>
+        <item name="textAppearanceHeadline3">@style/TextAppearance.MaterialFiles.Terminal.HeadlineMedium</item>
+        <item name="textAppearanceHeadline4">@style/TextAppearance.MaterialFiles.Terminal.HeadlineSmall</item>
+        <item name="textAppearanceHeadline5">@style/TextAppearance.MaterialFiles.Terminal.TitleLarge</item>
+        <item name="textAppearanceHeadline6">@style/TextAppearance.MaterialFiles.Terminal.TitleLarge</item>
+        <item name="textAppearanceSubtitle1">@style/TextAppearance.MaterialFiles.Terminal.TitleMedium</item>
+        <item name="textAppearanceSubtitle2">@style/TextAppearance.MaterialFiles.Terminal.TitleSmall</item>
+        <item name="textAppearanceBody1">@style/TextAppearance.MaterialFiles.Terminal.BodyLarge</item>
+        <item name="textAppearanceBody2">@style/TextAppearance.MaterialFiles.Terminal.BodyMedium</item>
+        <item name="textAppearanceCaption">@style/TextAppearance.MaterialFiles.Terminal.BodySmall</item>
+        <item name="textAppearanceButton">@style/TextAppearance.MaterialFiles.Terminal.LabelLarge</item>
+        <item name="textAppearanceOverline">@style/TextAppearance.MaterialFiles.Terminal.LabelSmall</item>
+
+        <item name="colorPrimary">@color/terminal_primary</item>
+        <item name="colorOnPrimary">@color/terminal_on_primary</item>
+        <item name="colorPrimaryContainer">@color/terminal_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/terminal_on_primary_container</item>
+        <item name="colorPrimaryVariant">@color/terminal_primary</item>
+        <item name="colorAccent">@color/terminal_primary</item>
+        <item name="colorControlActivated">@color/terminal_primary</item>
+        <item name="colorSecondary">@color/terminal_secondary</item>
+        <item name="colorOnSecondary">@color/terminal_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/terminal_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/terminal_on_secondary_container</item>
+        <item name="colorSecondaryVariant">@color/terminal_secondary</item>
+        <item name="colorTertiary">@color/terminal_tertiary</item>
+        <item name="colorOnTertiary">@color/terminal_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/terminal_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/terminal_on_tertiary_container</item>
+        <item name="colorError">@color/terminal_error</item>
+        <item name="colorOnError">@color/terminal_on_error</item>
+        <item name="colorSurface">@color/terminal_surface</item>
+        <item name="colorOnSurface">@color/terminal_on_surface</item>
+        <item name="colorSurfaceVariant">@color/terminal_surface_container_highest</item>
+        <item name="colorOnSurfaceVariant">@color/terminal_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/terminal_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/terminal_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/terminal_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/terminal_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/terminal_surface_container_highest</item>
+        <item name="colorSurfaceBright">@color/terminal_surface_container_highest</item>
+        <item name="colorSurfaceDim">@color/terminal_surface</item>
+        <item name="colorSurfaceInverse">@color/terminal_on_surface</item>
+        <item name="colorOnSurfaceInverse">@color/terminal_surface</item>
+        <item name="colorPrimaryInverse">@color/terminal_primary_container</item>
+        <item name="colorOutline">@color/terminal_outline</item>
+        <item name="colorOutlineVariant">@color/terminal_outline_variant</item>
+        <item name="android:colorBackground">@color/terminal_surface</item>
+        <item name="colorOnBackground">@color/terminal_on_surface</item>
+        <item name="android:textColorPrimary">@color/terminal_on_surface</item>
+        <item name="android:textColorSecondary">@color/terminal_on_surface_variant</item>
+        <item name="android:textColorHighlight">@color/terminal_primary_container</item>
+        <item name="android:textColorLink">@color/terminal_secondary</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.MaterialFiles.Terminal.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.MaterialFiles.Terminal.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.MaterialFiles.Terminal.Large</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.MaterialFiles.Terminal.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.MaterialFiles.Terminal.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.MaterialFiles.Terminal.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.MaterialFiles.Terminal.Large</item>
+    </style>
+
+    <!-- Konsole-like translucent window: the wallpaper shows through a dark scrim. -->
+    <style name="ThemeOverlay.MaterialFiles.Terminal.Window" parent="">
+        <item name="android:windowBackground">@color/terminal_window_scrim</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="colorAppBarSurface">@color/terminal_app_bar</item>
+    </style>
+</resources>

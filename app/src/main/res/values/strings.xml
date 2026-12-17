@@ -806,4 +806,26 @@
 
     <string name="shortcut_downloads_title" translatable="false">@string/navigation_standard_directory_downloads</string>
     <string name="shortcut_ftp_server_title" translatable="false">@string/ftp_server_title</string>
+
+    <!-- Gallery / viewers (personal fork) -->
+    <string name="gallery_title">Gallery</string>
+    <string name="gallery_mode_timeline">timeline</string>
+    <string name="gallery_mode_albums">albums</string>
+    <string name="gallery_filter_all">all</string>
+    <string name="gallery_filter_photos">photos</string>
+    <string name="gallery_filter_videos">videos</string>
+    <string name="gallery_action_columns">Columns</string>
+    <string name="gallery_today">Today</string>
+    <string name="gallery_yesterday">Yesterday</string>
+    <string name="gallery_header_format">// %1$s · %2$d</string>
+    <string name="gallery_empty">$ ls ~/media\nno media found.\nGrant file access from the main screen.</string>
+    <plurals name="gallery_item_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <string name="navigation_gallery">Gallery</string>
+    <string name="video_player_title">Video player</string>
+    <string name="pdf_viewer_title">PDF viewer</string>
+    <string name="pdf_viewer_page_format">%1$d/%2$d</string>
+    <string name="pdf_viewer_error">Cannot open PDF: %1$s</string>
 </resources>

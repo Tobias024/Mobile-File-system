@@ -42,6 +42,19 @@ object CustomThemeHelper {
         activityBaseThemes[activity] = baseThemeRes
         val customThemeRes = getCustomThemeRes(baseThemeRes, activity)
         activity.setThemeCompat(customThemeRes)
+        applyTerminalOverlay(activity, customThemeRes)
+    }
+
+    private fun applyTerminalOverlay(activity: Activity, @StyleRes themeRes: Int) {
+        val theme = activity.theme
+        theme.applyStyle(R.style.ThemeOverlay_MaterialFiles_Terminal, true)
+        val themeName = activity.resources.getResourceEntryName(themeRes)
+        // Only full-screen regular activities get the translucent wallpaper window; dialog-like
+        // (Translucent) and media (Immersive) activities keep their own window backgrounds.
+        if (!themeName.contains("Translucent") && !themeName.contains("Immersive")) {
+            theme.applyStyle(R.style.ThemeOverlay_MaterialFiles_Terminal_Window, true)
+            activity.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+        }
     }
 
     fun sync() {

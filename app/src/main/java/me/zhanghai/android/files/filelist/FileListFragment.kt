@@ -71,6 +71,7 @@ import me.zhanghai.android.files.file.extension
 import me.zhanghai.android.files.file.fileProviderUri
 import me.zhanghai.android.files.file.isApk
 import me.zhanghai.android.files.file.isImage
+import me.zhanghai.android.files.file.isVideo
 import me.zhanghai.android.files.filejob.FileJobService
 import me.zhanghai.android.files.filelist.FileSortOptions.By
 import me.zhanghai.android.files.filelist.FileSortOptions.Order
@@ -1268,6 +1269,11 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 .apply {
                     extraPath = path
                     maybeAddImageViewerActivityExtras(this, path, mimeType)
+                    // Prefer the built-in viewers (image, video, PDF) when opening directly.
+                    if (!withChooser && (mimeType.isImage || mimeType.isVideo ||
+                            mimeType == MimeType.PDF)) {
+                        `package` = requireContext().packageName
+                    }
                 }
                 .let {
                     if (withChooser) {

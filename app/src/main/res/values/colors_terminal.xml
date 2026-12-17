@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design tokens: Breeze-dark / Konsole inspired, bluish. Shared base for future apps (e.g. launcher). -->
+<resources>
+    <color name="terminal_primary">#2A7AB0</color>
+    <color name="terminal_on_primary">#EAF4FB</color>
+    <color name="terminal_primary_container">#123047</color>
+    <color name="terminal_on_primary_container">#A9D3F0</color>
+    <color name="terminal_secondary">#16A394</color>
+    <color name="terminal_on_secondary">#E8FBF8</color>
+    <color name="terminal_secondary_container">#134A43</color>
+    <color name="terminal_on_secondary_container">#B8F3EA</color>
+    <color name="terminal_tertiary">#F67400</color>
+    <color name="terminal_on_tertiary">#3A1A00</color>
+    <color name="terminal_tertiary_container">#5A2E00</color>
+    <color name="terminal_on_tertiary_container">#FFDCC2</color>
+    <color name="terminal_error">#FF6B6B</color>
+    <color name="terminal_on_error">#3E0000</color>
+    <color name="terminal_surface">#141A21</color>
+    <color name="terminal_on_surface">#E1E8EF</color>
+    <color name="terminal_on_surface_variant">#93A4B6</color>
+    <color name="terminal_surface_container_lowest">#0E1318</color>
+    <color name="terminal_surface_container_low">#18202A</color>
+    <color name="terminal_surface_container">#1C2530</color>
+    <color name="terminal_surface_container_high">#232D39</color>
+    <color name="terminal_surface_container_highest">#2B3644</color>
+    <color name="terminal_outline">#475668</color>
+    <color name="terminal_outline_variant">#2C3846</color>
+    <!-- ~85% opaque: wallpaper faintly visible behind the content. -->
+    <color name="terminal_window_scrim">#D90C1218</color>
+    <color name="terminal_app_bar">#800C1218</color>
+</resources>

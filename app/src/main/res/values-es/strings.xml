@@ -704,4 +704,25 @@
     <string name="about_author_name_title">Hai Zhang</string>
     <string name="about_author_github_title">Seguir en GitHub</string>
     <string name="about_author_twitter_title">Seguir en Twitter</string>
+
+    <!-- Galería / visores (fork personal) -->
+    <string name="gallery_title">Galería</string>
+    <string name="gallery_mode_timeline">cronología</string>
+    <string name="gallery_mode_albums">álbumes</string>
+    <string name="gallery_filter_all">todo</string>
+    <string name="gallery_filter_photos">fotos</string>
+    <string name="gallery_filter_videos">videos</string>
+    <string name="gallery_action_columns">Columnas</string>
+    <string name="gallery_today">Hoy</string>
+    <string name="gallery_yesterday">Ayer</string>
+    <string name="gallery_empty">$ ls ~/media\nno se encontraron fotos ni videos.\nDale acceso a archivos desde la pantalla principal.</string>
+    <plurals name="gallery_item_count">
+        <item quantity="one">%d elemento</item>
+        <item quantity="many">%d elementos</item>
+        <item quantity="other">%d elementos</item>
+    </plurals>
+    <string name="navigation_gallery">Galería</string>
+    <string name="video_player_title">Reproductor de video</string>
+    <string name="pdf_viewer_title">Visor de PDF</string>
+    <string name="pdf_viewer_error">No se pudo abrir el PDF: %1$s</string>
 </resources>
