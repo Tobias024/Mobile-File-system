@@ -715,12 +715,14 @@
     <string name="gallery_action_columns">Columnas</string>
     <string name="gallery_today">Hoy</string>
     <string name="gallery_yesterday">Ayer</string>
-    <string name="gallery_empty">$ ls ~/media\nno se encontraron fotos ni videos.\nDale acceso a archivos desde la pantalla principal.</string>
     <plurals name="gallery_item_count">
         <item quantity="one">%d elemento</item>
         <item quantity="many">%d elementos</item>
         <item quantity="other">%d elementos</item>
     </plurals>
+    <string name="gallery_empty">$ ls ~/media\nno se encontraron fotos ni videos.</string>
+    <string name="gallery_no_access">$ ls ~/media\npermiso denegado.</string>
+    <string name="gallery_grant_access">Dar acceso a archivos</string>
     <string name="navigation_gallery">Galería</string>
     <string name="video_player_title">Reproductor de video</string>
     <string name="pdf_viewer_title">Visor de PDF</string>

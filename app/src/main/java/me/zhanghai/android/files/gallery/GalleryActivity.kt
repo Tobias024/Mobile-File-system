@@ -1,6 +1,10 @@
 package me.zhanghai.android.files.gallery
 
+import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Environment
 import android.database.ContentObserver
 import android.os.Bundle
 import android.os.Handler
@@ -12,6 +16,8 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -24,6 +30,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.AppActivity
+import me.zhanghai.android.files.util.createManageAppAllFilesAccessPermissionIntent
+import me.zhanghai.android.files.util.supportsExternalStorageManager
 import me.zhanghai.android.files.viewer.image.ImageViewerActivity
 import me.zhanghai.android.files.viewer.video.VideoPlayerActivity
 import java.util.Calendar
@@ -33,7 +41,10 @@ class GalleryActivity : AppActivity() {
 
     private lateinit var toolbar: MaterialToolbar
     private lateinit var recyclerView: RecyclerView
-    private lateinit var emptyView: TextView
+    private lateinit var emptyView: View
+    private lateinit var emptyText: TextView
+    private lateinit var grantButton: View
+    private var hadAccess = false
     private lateinit var layoutManager: GridLayoutManager
     private lateinit var adapter: GalleryAdapter
 
@@ -63,6 +74,10 @@ class GalleryActivity : AppActivity() {
         toolbar = findViewById(R.id.toolbar)
         recyclerView = findViewById(R.id.recyclerView)
         emptyView = findViewById(R.id.emptyView)
+        emptyText = findViewById(R.id.emptyText)
+        grantButton = findViewById(R.id.grantButton)
+        grantButton.setOnClickListener { requestAccess() }
+        hadAccess = hasAccess()
         setSupportActionBar(toolbar)
         supportActionBar!!.setDisplayHomeAsUpEnabled(isTaskRoot.not())
 
@@ -104,6 +119,44 @@ class GalleryActivity : AppActivity() {
             MediaStore.Files.getContentUri("external"), true, mediaObserver
         )
         reload(debounce = false)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Coming back from the system "All files access" screen.
+        val access = hasAccess()
+        if (access != hadAccess) {
+            hadAccess = access
+            reload(debounce = false)
+        }
+    }
+
+    private val requestPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            hadAccess = hasAccess()
+            reload(debounce = false)
+        }
+
+    private fun hasAccess(): Boolean =
+        if (Environment::class.supportsExternalStorageManager()) {
+            Environment.isExternalStorageManager()
+        } else {
+            ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) ==
+                PackageManager.PERMISSION_GRANTED
+        }
+
+    private fun requestAccess() {
+        if (Environment::class.supportsExternalStorageManager()) {
+            try {
+                startActivity(
+                    Environment::class.createManageAppAllFilesAccessPermissionIntent(packageName)
+                )
+            } catch (e: ActivityNotFoundException) {
+                e.printStackTrace()
+            }
+        } else {
+            requestPermissionLauncher.launch(Manifest.permission.READ_EXTERNAL_STORAGE)
+        }
     }
 
     override fun onDestroy() {
@@ -183,6 +236,9 @@ class GalleryActivity : AppActivity() {
             R.plurals.gallery_item_count, items.size, items.size
         )
         emptyView.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
+        val access = hasAccess()
+        emptyText.setText(if (access) R.string.gallery_empty else R.string.gallery_no_access)
+        grantButton.visibility = if (access) View.GONE else View.VISIBLE
     }
 
     private fun buildTimeline(items: List<MediaItem>): List<GalleryRow> {
