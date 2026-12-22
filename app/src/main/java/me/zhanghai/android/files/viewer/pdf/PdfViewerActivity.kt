@@ -3,8 +3,10 @@ package me.zhanghai.android.files.viewer.pdf
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
+import android.net.Uri
 import android.os.Bundle
 import android.os.ParcelFileDescriptor
+import android.provider.OpenableColumns
 import android.util.LruCache
 import android.view.LayoutInflater
 import android.view.MenuItem
@@ -73,7 +75,13 @@ class PdfViewerActivity : AppActivity() {
         zoomView = findViewById(R.id.zoomView)
         setSupportActionBar(toolbar)
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
-        toolbar.title = uri.lastPathSegment?.substringAfterLast('/') ?: getString(R.string.pdf_viewer_title)
+        toolbar.title = try {
+            contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { if (it.moveToFirst()) it.getString(0) else null }
+        } catch (e: Exception) {
+            null
+        } ?: Uri.decode(uri.lastPathSegment ?: "").substringAfterLast('/')
+            .ifEmpty { getString(R.string.pdf_viewer_title) }
         zoomView.maximumScale = 6f
         onBackPressedDispatcher.addCallback(this, closeZoomCallback)
 

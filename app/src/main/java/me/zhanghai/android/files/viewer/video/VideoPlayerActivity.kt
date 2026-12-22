@@ -1,9 +1,13 @@
 package me.zhanghai.android.files.viewer.video
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
+import android.view.View
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -33,8 +37,17 @@ class VideoPlayerActivity : AppActivity() {
         setContentView(R.layout.video_player_activity)
         playerView = findViewById(R.id.playerView)
         titleView = findViewById(R.id.title)
-        titleView.text = intent.getStringExtra(Intent.EXTRA_TITLE)
-            ?: uri.lastPathSegment?.substringAfterLast('/')
+        titleView.text = intent.getStringExtra(Intent.EXTRA_TITLE) ?: getDisplayName(uri)
+        // Keep the controls clear of the status bar and the 3-button navigation bar; the video
+        // itself still draws edge to edge.
+        val controller = playerView.findViewById<View>(androidx.media3.ui.R.id.exo_controller)
+        ViewCompat.setOnApplyWindowInsetsListener(playerView) { _, insets ->
+            val bars = insets.getInsetsIgnoringVisibility(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            controller?.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            insets
+        }
         playerView.setControllerVisibilityListener(
             PlayerView.ControllerVisibilityListener { visibility ->
                 titleView.visibility = visibility
@@ -86,6 +99,14 @@ class VideoPlayerActivity : AppActivity() {
         outState.putLong(STATE_POSITION, resumePosition)
         outState.putBoolean(STATE_PLAY_WHEN_READY, resumePlayWhenReady)
     }
+
+    private fun getDisplayName(uri: Uri): String? =
+        try {
+            contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { if (it.moveToFirst()) it.getString(0) else null }
+        } catch (e: Exception) {
+            null
+        } ?: Uri.decode(uri.lastPathSegment ?: "").substringAfterLast('/')
 
     private fun setSystemBarsVisible(visible: Boolean) {
         val controller = WindowInsetsControllerCompat(window, window.decorView)
