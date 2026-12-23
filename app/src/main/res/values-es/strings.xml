@@ -727,4 +727,18 @@
     <string name="video_player_title">Reproductor de video</string>
     <string name="pdf_viewer_title">Visor de PDF</string>
     <string name="pdf_viewer_error">No se pudo abrir el PDF: %1$s</string>
+    <string name="video_editor_title">Editor de video</string>
+    <string name="video_editor_title_format">editar: %1$s</string>
+    <string name="video_editor_export">Exportar</string>
+    <string name="video_editor_play">Reproducir</string>
+    <string name="video_editor_mute">sin audio</string>
+    <string name="video_editor_crop">// recorte</string>
+    <string name="video_editor_speed">// velocidad</string>
+    <string name="video_editor_exporting">Codificando con el encoder por hardware…</string>
+    <string name="video_editor_exporting_fast">Recorte rápido: copiando sin recodificar…</string>
+    <string name="video_editor_saved_title">Guardado</string>
+    <string name="video_editor_saved_open">Abrir</string>
+    <string name="video_editor_error_title">Falló la exportación</string>
+    <string name="video_editor_error_open">No se puede leer este video</string>
+    <string name="video_player_edit">Editar</string>
 </resources>

@@ -18,10 +18,12 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.AppActivity
+import me.zhanghai.android.files.util.extraPath
 
 class VideoPlayerActivity : AppActivity() {
     private lateinit var playerView: PlayerView
     private lateinit var titleView: TextView
+    private lateinit var titleBar: View
     private var player: ExoPlayer? = null
     private var resumePosition = 0L
     private var resumePlayWhenReady = true
@@ -37,6 +39,15 @@ class VideoPlayerActivity : AppActivity() {
         setContentView(R.layout.video_player_activity)
         playerView = findViewById(R.id.playerView)
         titleView = findViewById(R.id.title)
+        titleBar = findViewById(R.id.titleBar)
+        findViewById<View>(R.id.editButton).setOnClickListener {
+            startActivity(
+                Intent(this, VideoEditorActivity::class.java)
+                    .setDataAndType(uri, intent.type ?: "video/*")
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    .apply { intent.extraPath?.let { extraPath = it } }
+            )
+        }
         titleView.text = intent.getStringExtra(Intent.EXTRA_TITLE) ?: getDisplayName(uri)
         // Keep the controls clear of the status bar and the 3-button navigation bar; the video
         // itself still draws edge to edge.
@@ -50,7 +61,7 @@ class VideoPlayerActivity : AppActivity() {
         }
         playerView.setControllerVisibilityListener(
             PlayerView.ControllerVisibilityListener { visibility ->
-                titleView.visibility = visibility
+                titleBar.visibility = visibility
                 setSystemBarsVisible(visibility == android.view.View.VISIBLE)
             }
         )
